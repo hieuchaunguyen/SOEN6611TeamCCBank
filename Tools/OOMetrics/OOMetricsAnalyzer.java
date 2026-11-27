@@ -171,7 +171,8 @@ public class OOMetricsAnalyzer {
             c.deps.removeAll(c.inheritance);
             links+=c.deps.size();
             for(String d:c.deps)edges.add(csv(c.name)+","+csv(d));
-            summary.add(csv(c.name)+","+csv(c.file)+","+c.methodCount+","+c.fields.size()+","+c.sumAccess+","+c.wmc+","+(Double.isNaN(c.lcom)?"NA":String.format(Locale.US,"%.4f",c.lcom))+","+c.deps.size());
+            summary.add(csv(c.name)+","+csv(c.file)+","+c.methodCount+","+c.fields.size()+","+c.sumAccess+","+c.wmc+","
+                    +(Double.isNaN(c.lcom)?"NA":String.format(Locale.US,"%.4f",c.lcom))+","+c.deps.size());
         }
         write(out.resolve("oo_metrics.csv"),summary);
         write(out.resolve("method_field_access.csv"),detail);
